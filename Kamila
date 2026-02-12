@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для тебя ❤️</title>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffd1dc, #ffe6f0);
+    overflow: hidden;
+    transition: background 1s ease;
+}
+
+.card {
+    background: white;
+    padding: 35px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(255, 105, 135, 0.2);
+    position: relative;
+    max-width: 360px;
+    width: 90%;
+}
+
+h1 {
+    font-size: 22px;
+    color: #ff4b5c;
+}
+
+button {
+    padding: 12px 22px;
+    font-size: 16px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    margin: 10px;
+    transition: transform 0.3s ease;
+}
+
+#yesBtn {
+    background: #ff4b5c;
+    color: white;
+}
+
+#noBtn {
+    background: #ffd6dc;
+    position: absolute;
+}
+
+#message {
+    display: none;
+    margin-top: 20px;
+    font-size: 20px;
+    color: #ff4b5c;
+}
+
+/* Медленные сердечки */
+.heart {
+    position: fixed;
+    top: -10px;
+    animation: fall linear forwards;
+    opacity: 0.8;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1 id="question">Камила Будешь моей валентинкой? 💕</h1>
+    <button id="yesBtn">Да 💖</button>
+    <button id="noBtn">Нет 🙈</button>
+    <div id="message">ура я так и знала 💘</div>
+</div>
+
+<script>
+const question = document.getElementById("question");
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const message = document.getElementById("message");
+
+// Имя из ссылки
+const params = new URLSearchParams(window.location.search);
+const name = params.get("name");
+if (name) {
+    question.textContent = name + "Камила, будешь моей валентинкой? 💕";
+}
+
+// Нет двигается мягко и не далеко
+function moveButton() {
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 150 - 75;
+
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("touchstart", moveButton);
+
+// Да растёт очень медленно
+let scale = 1;
+setInterval(() => {
+    if (scale < 1.3) {
+        scale += 0.01;
+        yesBtn.style.transform = `scale(${scale})`;
+    }
+}, 1500);
+
+// Сердечки редко и медленно
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random()*15) + "px";
+    heart.style.animationDuration = (6 + Math.random()*4) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+}, 800);
+
+// Нажатие Да
+yesBtn.addEventListener("click", () => {
+
+    message.style.display = "block";
+
+    confetti({
+        particleCount: 120,
+        spread: 80,
+        startVelocity: 25,
+        gravity: 0.7,
+        scalar: 0.8,
+        origin: { y: 0.6 }
+    });
+});
+</script>
+
+</body>
+</html>
